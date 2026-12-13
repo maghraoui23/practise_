@@ -6,12 +6,7 @@ pipeline {
 }
 
   stages {
-    stage('checkout') {
-      steps {
-        git branch: 'main', credentialsId: 'github_crid', poll: false,
-        url: 'https://github.com/maghraoui23/practise_'
-      }
-    }
+   
     stage('build') {
       steps {
         sh 'docker build -t "$IMAGE:$TAG" -t "$IMAGE:latest" .'
